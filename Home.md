@@ -27,25 +27,37 @@ The StudentClubs method returns a tuple of a List<Choices> object and a string e
 using SocsFeeds.objects;
 
 // Specify the input parameters for the StudentClubs method
+
 string academicYear = "2022-2023";
+
 string term = "Fall";
+
 string category = "Sports";
+
 int schoolID = 12345;
+
 string apiKey = "myAPIkey";
 
-`// Call the StudentClubs method and await the result`
-`(List<Choices> choices, string errorMessage) = await StudentChoices.StudentClubs(academicYear, term, category, schoolID, apiKey);`
+// Call the StudentClubs method and await the result
 
-`// Check for errors and handle them appropriately`
-`if (errorMessage != null)`
-`{`
-    `Console.WriteLine($"Error retrieving student club data: {errorMessage}");`
-`}`
-`else`
-`{`
-    `// Use the retrieved student club data`
-    `foreach (Choices choice in choices)`
-    `{`
-        `Console.WriteLine($"Student {choice.PupilID} chose to participate in the {choice.ActivityName} club.");`
-    `}`
-`}`
+(List<Choices> choices, string errorMessage) = await StudentChoices.StudentClubs(academicYear, term, category, schoolID, apiKey);`
+
+// Check for errors and handle them appropriately
+
+if (errorMessage != null)
+
+{
+    Console.WriteLine($"Error retrieving student club data: {errorMessage}");
+
+}
+
+else
+
+{
+    // Use the retrieved student club data
+    foreach (Choices choice in choices)
+    {
+        Console.WriteLine($"Student {choice.PupilID} chose to participate in the {choice.ActivityName} club.");
+    }
+
+}
